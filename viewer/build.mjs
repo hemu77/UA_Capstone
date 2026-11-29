@@ -26,7 +26,7 @@ const version=createHash('sha256').update(JSON.stringify(sources)).digest('hex')
 for(const [file,source] of sources)await writeFile(`dist/${file}`,source.replace(/(\.\/[\w-]+\.(?:js|css))(['"])/g,`$1?v=${version}$2`));
 // Old entry URLs open the current study; historical sources stay repo-only.
 await copyFile('dist/layers.html','dist/archive.html');
-await copyFile('entry.html','dist/index.html');
+await copyFile('dist/layers.html','dist/index.html');
 // Retire the mistaken landing page while keeping its shared URLs usable.
 await copyFile('dist/layers.html','dist/study.html');
 await mkdir('dist/data/study-figures',{recursive:true});

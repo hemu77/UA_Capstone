@@ -63,11 +63,10 @@ for(const name of ['index.json','metrics.json']){
   assert.ok(supplements.graphs.every(g=>!text.includes(g.run_id)),`Supplement leaked into ${name}`);
 }
 
-assert.match(await readFile(new URL('layers.html',root),'utf8'),/id="saved-plots"/);
-assert.equal(await readFile(new URL('index.html',root),'utf8'),await readFile(new URL('entry.html',import.meta.url),'utf8'));
+assert.match(await readFile(new URL('index.html',root),'utf8'),/id="saved-plots"/);
 assert.ok(!files.some(f=>f.startsWith('data/saved-plots/')),'PNG gallery unexpectedly deployed');
 for(const path of ['index.html','layers.html','study.html','layers.js','layers.css','graph-data.js','layers-data-all.js','layers-app.js','verified-events.js','formation-charts.js','navigation.js','research-plots.js','vendor/three.module.js','vendor/three.core.js','vendor/addons/controls/OrbitControls.js','data/study-figures/14_demographic_mixing.png','data/study-figures/15_efficiency_density.png'])assert.ok((await readFile(new URL(path,root))).length>0,path);
-for(const page of ['study.html','archive.html'])assert.equal(await readFile(new URL(page,root),'utf8'),await readFile(new URL('layers.html',root),'utf8'));
+for(const page of ['index.html','study.html','archive.html'])assert.equal(await readFile(new URL(page,root),'utf8'),await readFile(new URL('layers.html',root),'utf8'));
 const blocked=/(^|[/\\])(?:\.env[^/\\]*|api-key\.txt|authorization\.json|requests|ledger|billing)([/\\.]|$)/i;
 for(const file of files)assert.ok(!blocked.test(file),`Private path in public build: ${file}`);
 for(const file of files.filter(name=>/\.(json|js|html|css|adj|svg|txt)$/.test(name))){
